@@ -22,6 +22,20 @@
   box-sizing: border-box;
 }
 
+*,
+*::before,
+*::after {
+  transition:
+    background-color 1s ease-in-out,
+    background 1s ease-in-out,
+    color 1s ease-in-out,
+    border-color 1s ease-in-out,
+    box-shadow 1s ease-in-out,
+    opacity 1s ease-in-out,
+    transform 1s ease-in-out,
+    filter 1s ease-in-out;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -49,10 +63,23 @@ img {
 .app-shell {
   min-height: 100vh;
   background:
-    radial-gradient(circle at top left, rgba(246, 191, 139, 0.25), transparent 32%),
-    radial-gradient(circle at top right, rgba(118, 163, 255, 0.15), transparent 28%),
-    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    radial-gradient(circle at top left,
+      rgba(246, 191, 139, 0.25),
+      transparent 32%),
+    radial-gradient(circle at top right,
+      rgba(118, 163, 255, 0.15),
+      transparent 28%),
+    linear-gradient(
+      180deg,
+      var(--bg) 0%,
+      var(--bg-2) 100%
+    );
+
   color: var(--text);
+
+  transition:
+    background 1s ease-in-out,
+    color 1s ease-in-out;
 }
 
 .theme-dark {
@@ -72,6 +99,21 @@ img {
     radial-gradient(circle at top left, rgba(240, 186, 106, 0.15), transparent 30%),
     radial-gradient(circle at top right, rgba(94, 145, 255, 0.12), transparent 28%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+
+.app-header,
+.sidebar,
+.hero-card,
+.section-card,
+.callout-box,
+.stat-card,
+.icon-button,
+.tag-pill {
+  transition:
+    border-color 1s ease-in-out,
+    color 1s ease-in-out,
+    box-shadow 1s ease-in-out,
+    transform 1s ease-in-out;
 }
 
 .app-header {
@@ -106,9 +148,18 @@ img {
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid var(--border);
   transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease;
+    transform 1s ease-in-out,
+    border-color 1s ease-in-out;
+}
+
+.icon-button svg {
+  transition:
+    transform 1s ease-in-out,
+    opacity 1s ease-in-out;
+}
+
+.icon-button:hover svg {
+  transform: rotate(180deg);
 }
 
 .theme-dark .icon-button {
