@@ -285,15 +285,8 @@ export default function App() {
       </aside>
 
       
-      {isSidebarOpen && (
-        <div 
-          className="app-overlay"
-          onClick={() => setIsSidebarOpen(false)}
-        />
-      )}
-
       
-      <main className={`app-main ${isSidebarOpen ? 'sidebar-open' : ''}`}>
+      <main className={`app-main ${isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
         <div className="page-container">
           
           <div className="hero">
