@@ -1,33 +1,86 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import './App.css';
-import { 
-  Sun, Moon, BookOpen, Compass, ShieldCheck, 
-  AlertTriangle, Users, Heart, ChevronLeft, ChevronRight,
-  Sparkles, Scale, Info, CheckCircle, Menu
+import {
+  AlertTriangle,
+  BookOpen,
+  CheckCircle,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  Globe,
+  Heart,
+  Info,
+  Landmark,
+  Menu,
+  Moon,
+  Scale,
+  ShieldCheck,
+  Sparkles,
+  Sun,
+  Users,
 } from 'lucide-react';
 
-// --- ĐỊNH NGHĨA DỮ LIỆU SLIDESHOW ---
+type Tone =
+  | 'first'
+  | 'second'
+  | 'third'
+  | 'forth'
+  | 'fifth'
+  | 'sixth';
+
+type Layout = 'media-left' | 'media-right' | 'media-top' | 'media-bottom';
+
 interface SlideImage {
   url: string;
   caption: string;
 }
 
-interface PresentationSection {
+interface StatCard {
+  label: string;
+  value: string;
+  detail: string;
+}
+
+interface SectionData {
   id: string;
   navLabel: string;
   title: string;
+  eyebrow: string;
   icon: React.ReactNode;
-  styleType: 'spiritual' | 'neutral' | 'legal' | 'alert' | 'action' | 'conclusion';
+  tone: Tone;
+  layout: Layout;
+  summary: string;
+  bullets: string[];
+  callout?: string;
+  tags?: string[];
+  stats?: StatCard[];
   images: SlideImage[];
 }
 
-const SECTIONS_DATA: PresentationSection[] = [
+const SECTIONS: SectionData[] = [
   {
     id: 'mo-dau',
     navLabel: 'Mở đầu',
     title: 'MỞ ĐẦU',
-    icon: <Sparkles size={20} className="section-icon" />,
-    styleType: 'spiritual',
+    eyebrow: 'Bối cảnh chung',
+    icon: <Sparkles size={20} />,
+    tone: 'first',
+    layout: 'media-right',
+    summary:
+      'Tôn giáo ở Việt Nam không chỉ là vấn đề tâm linh mà còn là một phần của văn hóa, lịch sử và đời sống xã hội. Đoàn kết tôn giáo là một mắt xích quan trọng của khối đại đoàn kết dân tộc.',
+    bullets: [
+      'Việt Nam là đất nước đa tôn giáo, đa tín ngưỡng.',
+      'Sự tôn trọng, hợp tác và phát huy giá trị tích cực giúp ổn định xã hội và phát triển chung.',
+      'Tự do tín ngưỡng gắn với trách nhiệm giữ gìn hòa hợp cộng đồng.',
+    ],
+    callout:
+      'Khi các tôn giáo cùng hướng về điều tốt đẹp, tôn giáo trở thành nguồn lực văn hóa và tinh thần cho đất nước.',
+    tags: ['Đa tôn giáo', 'Đoàn kết dân tộc', 'Hòa hợp xã hội'],
+    stats: [
+      { label: 'Trọng tâm', value: 'Đại đoàn kết', detail: 'Gắn kết các cộng đồng' },
+      { label: 'Tinh thần', value: 'Khoan dung', detail: 'Tôn trọng khác biệt' },
+      { label: 'Mục tiêu', value: 'Phát triển', detail: 'Ổn định và bền vững' },
+    ],
     images: [
       {
         url: 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1200&q=80',
@@ -43,8 +96,20 @@ const SECTIONS_DATA: PresentationSection[] = [
     id: 'phan-1',
     navLabel: 'I. Tôn giáo là gì',
     title: 'I. TÔN GIÁO LÀ GÌ?',
-    icon: <BookOpen size={20} className="section-icon" />,
-    styleType: 'spiritual',
+    eyebrow: 'Khái niệm và vai trò',
+    icon: <BookOpen size={20} />,
+    tone: 'first',
+    layout: 'media-left',
+    summary:
+      'Tôn giáo là hệ thống niềm tin, giáo lý, nghi lễ và tổ chức của con người đối với điều thiêng liêng hoặc đời sống tâm linh.',
+    bullets: [
+      'Tôn giáo không chỉ thuộc về niềm tin cá nhân mà còn tác động đến đạo đức, lối sống và cộng đồng.',
+      'Ở nhiều nền văn minh lớn, tôn giáo gắn với lịch sử phát triển của xã hội loài người.',
+      'Tùy từng quốc gia, tôn giáo có thể giữ vai trò trung tâm hoặc được tách biệt với chính trị.',
+    ],
+    callout:
+      'Phần lớn các tôn giáo đều hướng con người tới lòng nhân ái, tinh thần đoàn kết, khoan dung và trách nhiệm với cộng đồng.',
+    tags: ['Niềm tin', 'Đạo đức', 'Cộng đồng'],
     images: [
       {
         url: 'https://images.unsplash.com/photo-1609137144813-2dbe48dc0627?auto=format&fit=crop&w=1200&q=80',
@@ -54,62 +119,165 @@ const SECTIONS_DATA: PresentationSection[] = [
   },
   {
     id: 'phan-2',
-    navLabel: 'II. Công nhận',
-    title: 'II. TÔN GIÁO Ở VIỆT NAM VÀ CÔNG NHẬN HIỆN NAY',
-    icon: <Compass size={20} className="section-icon" />,
-    styleType: 'neutral',
+    navLabel: 'II. Bối cảnh thế giới',
+    title: 'II. TÔN GIÁO TRONG BỐI CẢNH THẾ GIỚI HIỆN NAY',
+    eyebrow: 'Xu hướng toàn cầu',
+    icon: <Globe size={20} />,
+    tone: 'second',
+    layout: 'media-top',
+    summary:
+      'Trong thế giới hiện đại, tôn giáo vẫn có vai trò quan trọng trong đời sống chính trị, văn hóa và xã hội của nhiều quốc gia.',
+    bullets: [
+      'Nhiều nước thừa nhận tự do tín ngưỡng là quyền cơ bản của con người.',
+      'Xu hướng chung là tôn trọng đa dạng tôn giáo, thúc đẩy đối thoại và hòa hợp.',
+      'Liên Hợp Quốc nhiều lần khẳng định chống phân biệt tôn giáo là điều cần thiết cho hòa bình và phát triển bền vững.',
+      'Thế giới cũng đối mặt với xung đột sắc tộc – tôn giáo, cực đoan hóa và lợi dụng tôn giáo cho mục đích chính trị.',
+    ],
+    callout:
+      'Mục tiêu chung của nhiều quốc gia là phát huy giá trị nhân văn của tôn giáo nhưng ngăn chặn mọi hành vi gây chia rẽ hoặc bạo lực.',
+    tags: ['Tự do tín ngưỡng', 'Đối thoại', 'Chống cực đoan'],
+    stats: [
+      { label: 'Xu hướng', value: 'Đa dạng', detail: 'Tôn trọng khác biệt' },
+      { label: 'Rủi ro', value: 'Cực đoan', detail: 'Cần kiểm soát' },
+    ],
     images: [
       {
+        url: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80',
+        caption: 'Tôn trọng sự đa dạng trong đời sống xã hội',
+      },
+      {
         url: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80',
-        caption: '16 tôn giáo chính thức được công nhận',
+        caption: 'Đối thoại và hòa hợp giữa các cộng đồng',
       },
     ],
   },
   {
     id: 'phan-3',
-    navLabel: 'III. Quan điểm Đảng',
-    title: 'III. QUAN ĐIỂM CỦA ĐẢNG VÀ NHÀ NƯỚC',
-    icon: <ShieldCheck size={20} className="section-icon" />,
-    styleType: 'legal',
+    navLabel: 'III. Tôn giáo ở Việt Nam',
+    title: 'III. TÔN GIÁO Ở VIỆT NAM VÀ CÔNG NHẬN HIỆN NAY',
+    eyebrow: 'Thực trạng trong nước',
+    icon: <Compass size={20} />,
+    tone: 'second',
+    layout: 'media-right',
+    summary:
+      'Hiện nay, Nhà nước công nhận 16 tôn giáo chính thức; đồng thời nhiều tổ chức tín ngưỡng, tôn giáo khác hoạt động phù hợp với pháp luật.',
+    bullets: [
+      'Một số tôn giáo tiêu biểu: Phật giáo, Công giáo, Tin Lành, Cao Đài, Hòa Hảo, Hồi giáo.',
+      'Việt Nam là quốc gia đa tôn giáo nhưng vẫn giữ được ổn định chính trị, kinh tế và xã hội.',
+      'Chủ trương tôn trọng tự do tín ngưỡng và đại đoàn kết dân tộc là nền tảng của sự ổn định đó.',
+    ],
+    callout:
+      'Tôn giáo tại Việt Nam được nhìn nhận là một nhu cầu tinh thần của một bộ phận nhân dân, đồng thời góp phần nuôi dưỡng truyền thống nhân ái và gắn kết cộng đồng.',
+    tags: ['16 tôn giáo', 'Đa tín ngưỡng', 'Ổn định xã hội'],
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Tôn trọng nhu cầu tinh thần của nhân dân',
+        url: 'https://images.unsplash.com/photo-1526786220387-6c8c8f4e84a4?auto=format&fit=crop&w=1200&q=80',
+        caption: 'Sự đa dạng tôn giáo trong không gian Việt Nam',
       },
     ],
   },
   {
     id: 'phan-4',
-    navLabel: 'IV. Hiến pháp',
-    title: 'IV. HIẾN PHÁP VÀ PHÁP LUẬT',
-    icon: <Scale size={20} className="section-icon" />,
-    styleType: 'legal',
+    navLabel: 'IV. Quan điểm Đảng',
+    title: 'IV. QUAN ĐIỂM CỦA ĐẢNG VÀ NHÀ NƯỚC VỀ TÔN GIÁO',
+    eyebrow: 'Định hướng chính sách',
+    icon: <ShieldCheck size={20} />,
+    tone: 'third',
+    layout: 'media-left',
+    summary:
+      'Đảng và Nhà nước xác định tôn giáo là nhu cầu tinh thần của một bộ phận nhân dân; không bài trừ tôn giáo và không can thiệp vào nội bộ tôn giáo khi hoạt động đúng pháp luật.',
+    bullets: [
+      'Nhiều người có đạo là đảng viên, cán bộ, trí thức, chiến sĩ, góp phần xây dựng và bảo vệ Tổ quốc.',
+      'Mọi người đều là công dân Việt Nam, đều có trách nhiệm xây dựng khối đại đoàn kết toàn dân tộc.',
+      'Nhà nước kiên quyết ngăn chặn việc lợi dụng tôn giáo để trục lợi, kích động chia rẽ hoặc chống phá chế độ.',
+    ],
+    callout:
+      'Điểm cốt lõi là tôn trọng sự khác biệt nhưng không chấp nhận hành vi lợi dụng tôn giáo làm tổn hại cộng đồng.',
+    tags: ['Tôn trọng khác biệt', 'Bình đẳng', 'Ngăn lạm dụng'],
     images: [
       {
         url: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Bảo đảm tự do tín ngưỡng trong pháp luật',
+        caption: 'Tôn trọng nhu cầu tinh thần của nhân dân',
       },
     ],
   },
   {
     id: 'phan-5',
-    navLabel: 'V. Chính sách',
-    title: 'V. CHÍNH SÁCH HỖ TRỢ ĐOÀN KẾT TÔN GIÁO',
-    icon: <Info size={20} className="section-icon" />,
-    styleType: 'legal',
+    navLabel: 'V. Hiến pháp & pháp luật',
+    title: 'V. HIẾN PHÁP VÀ PHÁP LUẬT NÓI GÌ VỀ TÔN GIÁO?',
+    eyebrow: 'Cơ sở pháp lý',
+    icon: <Scale size={20} />,
+    tone: 'third',
+    layout: 'media-top',
+    summary:
+      'Hiến pháp 2013, Điều 24, khẳng định quyền tự do tín ngưỡng, tôn giáo; các tôn giáo bình đẳng trước pháp luật và không ai được lợi dụng tôn giáo để chống lại Nhà nước.',
+    bullets: [
+      'Luật Tín ngưỡng, Tôn giáo 2016 và Nghị định 162/2017/NĐ-CP cụ thể hóa quyền và nghĩa vụ của công dân.',
+      'Nhà nước bảo đảm quyền không theo tôn giáo và bảo vệ sự bình đẳng giữa các tín ngưỡng.',
+      'Các quy định này tạo khung pháp lý rõ ràng để tự do tín ngưỡng đi cùng trật tự xã hội.',
+    ],
+    callout:
+      'Tự do tín ngưỡng là quyền cơ bản, nhưng quyền đó phải được thực hiện trong khuôn khổ pháp luật.',
+    tags: ['Hiến pháp 2013', 'Luật 2016', 'Bình đẳng pháp luật'],
+    stats: [
+      { label: 'Điều khoản', value: 'Điều 24', detail: 'Quyền tự do tín ngưỡng' },
+      { label: 'Nguyên tắc', value: 'Bình đẳng', detail: 'Trước pháp luật' },
+    ],
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Tầm nhìn chính sách giai đoạn mới',
+        url: 'https://images.unsplash.com/photo-1553028826-f4804a6dba3b?auto=format&fit=crop&w=1200&q=80',
+        caption: 'Pháp luật tạo khung bảo vệ quyền tự do tín ngưỡng',
+      },
+      {
+        url: 'https://images.unsplash.com/photo-1589578527966-fdac0f44566c?auto=format&fit=crop&w=1200&q=80',
+        caption: 'Quyền và trách nhiệm đi cùng nhau',
       },
     ],
   },
   {
     id: 'phan-6',
-    navLabel: 'VI. Thách thức',
-    title: 'VI. THỰC TIỄN & THÁCH THỨC',
-    icon: <AlertTriangle size={20} className="section-icon" />,
-    styleType: 'alert',
+    navLabel: 'VI. Chính sách hiện nay',
+    title: 'VI. TÔN GIÁO VÀ CHÍNH SÁCH HIỆN NAY',
+    eyebrow: 'Ba trọng tâm',
+    icon: <Info size={20} />,
+    tone: 'forth',
+    layout: 'media-right',
+    summary:
+      'Chính sách tôn giáo hiện nay tập trung vào bảo đảm tự do tín ngưỡng, bảo vệ bình đẳng và ngăn chặn việc lợi dụng tôn giáo để trục lợi hoặc chia rẽ.',
+    bullets: [
+      'Văn kiện Đại hội XIII và XIV nhấn mạnh đoàn kết tôn giáo, hòa hợp dân tộc là yêu cầu quan trọng.',
+      'Giai đoạn 2021–2025 và 2026–2030 tiếp tục hoàn thiện pháp luật, nâng cao chất lượng cán bộ làm công tác tôn giáo.',
+      'Chính sách còn hướng tới xây dựng nguồn lực văn hóa – tinh thần cho phát triển đất nước.',
+    ],
+    callout:
+      'Tôn giáo không đứng ngoài đời sống phát triển, mà có thể trở thành nguồn lực tích cực nếu được định hướng đúng.',
+    tags: ['Chính sách', 'Hoàn thiện pháp luật', 'Nguồn lực văn hóa'],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80',
+        caption: 'Chính sách hướng đến sự ổn định và phát triển',
+      },
+    ],
+  },
+  {
+    id: 'phan-7',
+    navLabel: 'VII. Thách thức',
+    title: 'VII. THỰC TIỄN: LỢI DỤNG TÔN GIÁO VÀ THÁCH THỨC XÃ HỘI',
+    eyebrow: 'Nhận diện vấn đề',
+    icon: <AlertTriangle size={20} />,
+    tone: 'forth',
+    layout: 'media-left',
+    summary:
+      'Bên cạnh giá trị tích cực, thực tế cũng xuất hiện các hành vi lợi dụng tôn giáo để trục lợi, gây chia rẽ hoặc xâm hại niềm tin cộng đồng.',
+    bullets: [
+      'Mê tín dị đoan: thỉnh vong, bán bùa, chữa bệnh bằng phép màu, livestream bói toán.',
+      'Xuyên tạc và kích động chia rẽ dân tộc, chống phá Nhà nước.',
+      'Xúc phạm tôn giáo trên mạng xã hội, gây thù hằn và làm xấu hình ảnh cộng đồng.',
+      'Những hành vi đó là vi phạm pháp luật và đạo lý, không phải là tôn giáo.',
+    ],
+    callout:
+      'Tự do tín ngưỡng không đồng nghĩa với việc được phép lợi dụng niềm tin của người khác.',
+    tags: ['Mê tín', 'Trục lợi', 'Xúc phạm mạng'],
     images: [
       {
         url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80',
@@ -118,50 +286,119 @@ const SECTIONS_DATA: PresentationSection[] = [
     ],
   },
   {
-    id: 'phan-7',
-    navLabel: 'VII. Ví dụ thực tiễn',
-    title: 'VII. VÍ DỤ THỰC TIỄN ĐIỂN HÌNH',
-    icon: <Users size={20} className="section-icon" />,
-    styleType: 'neutral',
+    id: 'phan-8',
+    navLabel: 'VIII. Ví dụ thực tiễn',
+    title: 'VIII. VÍ DỤ THỰC TIỄN CẦN NHẮC TỚI',
+    eyebrow: 'Từ thực tế đến bài học',
+    icon: <Users size={20} />,
+    tone: 'fifth',
+    layout: 'media-top',
+    summary:
+      'Thực tiễn cho thấy tôn giáo có thể đóng góp tích cực cho xã hội, nhưng cũng có thể bị lạm dụng nếu thiếu nhận thức và trách nhiệm.',
+    bullets: [
+      'Sau Đổi mới, Nhà nước tạo điều kiện để các tổ chức tôn giáo hoạt động hợp pháp; nhiều cơ sở thờ tự được trùng tu, lễ hội diễn ra công khai.',
+      'Đại lễ Vesak Liên Hợp Quốc 2008 và 2014 tổ chức tại Việt Nam cho thấy tôn giáo gắn với văn hóa và du lịch.',
+      'Trong đại dịch COVID-19, nhiều tăng ni, giáo dân và tín đồ tham gia bếp ăn từ thiện, tặng gạo, thuốc men và vận chuyển oxy.',
+      'Hiện tượng Thích Minh Tuệ (2024) cho thấy cần tiếp cận bằng thái độ tôn trọng, bình tĩnh và không cổ súy hành vi phi pháp.',
+    ],
+    callout:
+      'Khi cùng hướng tới lợi ích cộng đồng, các tôn giáo trở thành lực lượng tích cực của xã hội.',
+    tags: ['COVID-19', 'Vesak', 'Bài học truyền thông'],
+    stats: [
+      { label: 'Điểm sáng', value: 'Thiện nguyện', detail: 'Hỗ trợ cộng đồng' },
+      { label: 'Lưu ý', value: 'Bình tĩnh', detail: 'Trước hiệu ứng đám đông' },
+    ],
     images: [
       {
         url: 'https://images.unsplash.com/photo-1461532257341-38e413092c5e?auto=format&fit=crop&w=1200&q=80',
         caption: 'Đoàn kết trong đại dịch COVID-19',
       },
-    ],
-  },
-  {
-    id: 'phan-8',
-    navLabel: 'VIII. Giải pháp',
-    title: 'VIII. GIẢI PHÁP TĂNG CƯỜNG ĐOÀN KẾT',
-    icon: <Heart size={20} className="section-icon" />,
-    styleType: 'action',
-    images: [
       {
         url: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Đối thoại văn hóa và giao lưu liên tôn',
+        caption: 'Giao lưu văn hóa và thiện nguyện liên tôn',
       },
     ],
   },
   {
     id: 'phan-9',
-    navLabel: 'IX. Trách nhiệm trẻ',
-    title: 'IX. TRÁCH NHIỆM CỦA THẾ HỆ TRẺ',
-    icon: <Users size={20} className="section-icon" />,
-    styleType: 'action',
+    navLabel: 'IX. Giải pháp',
+    title: 'IX. GIẢI PHÁP ĐỂ TĂNG CƯỜNG ĐOÀN KẾT TÔN GIÁO',
+    eyebrow: 'Hướng đi cần làm',
+    icon: <Heart size={20} />,
+    tone: 'sixth',
+    layout: 'media-right',
+    summary:
+      'Muốn củng cố đoàn kết tôn giáo, cần kết hợp đối thoại, giáo dục, truyền thông tích cực, pháp luật nghiêm minh và giao lưu cộng đồng.',
+    bullets: [
+      'Xây dựng cơ chế đối thoại liên tôn qua diễn đàn, tọa đàm, lễ hội văn hóa.',
+      'Nâng cao giáo dục về tự do tín ngưỡng, bình đẳng tôn giáo và trách nhiệm xã hội.',
+      'Đẩy mạnh truyền thông tích cực, lan tỏa các câu chuyện hợp tác liên tôn.',
+      'Củng cố pháp luật và xử lý nghiêm hành vi lợi dụng tôn giáo.',
+      'Khuyến khích giao lưu cộng đồng, thăm hỏi và hoạt động chung ở địa phương.',
+    ],
+    callout:
+      'Đoàn kết tôn giáo không chỉ đến từ chính sách, mà còn đến từ cách mỗi cộng đồng sống và làm việc với nhau hằng ngày.',
+    tags: ['Đối thoại', 'Giáo dục', 'Truyền thông', 'Giao lưu'],
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Hành động nhỏ, ý nghĩa lớn',
+        url: 'https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1200&q=80',
+        caption: 'Đối thoại để hiểu nhau hơn',
       },
     ],
   },
   {
     id: 'phan-10',
-    navLabel: 'Kết luận',
-    title: 'X. KẾT LUẬN',
-    icon: <CheckCircle size={20} className="section-icon" />,
-    styleType: 'conclusion',
+    navLabel: 'X. Trách nhiệm trẻ',
+    title: 'X. TRÁCH NHIỆM CỦA CÁ NHÂN VÀ THẾ HỆ TRẺ',
+    eyebrow: 'Hành động cụ thể',
+    icon: <Users size={20} />,
+    tone: 'sixth',
+    layout: 'media-left',
+    summary:
+      'Thế hệ trẻ có vai trò quan trọng trong việc xây dựng hòa hợp tôn giáo bằng những hành động nhỏ nhưng thiết thực.',
+    bullets: [
+      'Tôn trọng người có tín ngưỡng khác và cư xử văn minh trong giao tiếp hằng ngày.',
+      'Không chia sẻ tin chưa kiểm chứng hoặc nội dung thù hằn trên mạng xã hội.',
+      'Tìm hiểu phong tục, lễ hội của các tôn giáo khác để giảm định kiến.',
+      'Tham gia các hoạt động thiện nguyện, giao lưu liên tôn và làm sạch môi trường.',
+      'Lắng nghe câu chuyện của người theo tôn giáo khác để hiểu thêm giá trị chung.',
+    ],
+    callout:
+      'Đoàn kết tôn giáo không chỉ là việc của Nhà nước, mà là trách nhiệm của từng cá nhân.',
+    tags: ['Tôn trọng', 'Tin chính thống', 'Thiện nguyện'],
+    stats: [
+      { label: 'Cách làm', value: 'Nhỏ nhưng đều', detail: 'Tạo thay đổi bền vững' },
+      { label: 'Kết quả', value: 'Khoan dung', detail: 'Xã hội bền vững hơn' },
+    ],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80',
+        caption: 'Hành động nhỏ, ý nghĩa lớn',
+      },
+      {
+        url: 'https://images.unsplash.com/photo-1471286174890-9c112ffca5ee?auto=format&fit=crop&w=1200&q=80',
+        caption: 'Thế hệ trẻ chung tay vì cộng đồng',
+      },
+    ],
+  },
+  {
+    id: 'phan-11',
+    navLabel: 'XI. Kết luận',
+    title: 'XI. KẾT LUẬN',
+    eyebrow: 'Thông điệp cuối cùng',
+    icon: <CheckCircle size={20} />,
+    tone: 'sixth',
+    layout: 'media-bottom',
+    summary:
+      'Tôn giáo ở Việt Nam là một phần quan trọng của đời sống tinh thần và văn hóa; đoàn kết tôn giáo góp phần giữ gìn an ninh, trật tự và phát triển đất nước.',
+    bullets: [
+      'Nhà nước tôn trọng quyền tự do tín ngưỡng, đồng thời ngăn chặn lợi dụng tôn giáo để trục lợi hay chia rẽ.',
+      'Thực tiễn cho thấy nhiều tôn giáo tham gia tích cực vào công tác an sinh xã hội, đặc biệt trong đại dịch COVID-19.',
+      'Bên cạnh chính sách và pháp luật, sự chủ động của mỗi cá nhân — nhất là thế hệ trẻ — là điều quyết định.',
+    ],
+    callout:
+      'Khi mỗi người hành động đúng mực, tôn giáo sẽ trở thành nguồn lực tích cực, củng cố niềm tin và góp phần xây dựng Việt Nam hòa bình, tiến bộ.',
+    tags: ['Kết luận', 'Niềm tin', 'Việt Nam hòa bình'],
     images: [
       {
         url: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80',
@@ -171,253 +408,264 @@ const SECTIONS_DATA: PresentationSection[] = [
   },
 ];
 
-// --- SLIDESHOW COMPONENT ---
-const SectionSlideshow: React.FC<{ images: SlideImage[] }> = ({ images }) => {
+function SectionSlideshow({ images }: { images: SlideImage[] }) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  if (!images || images.length === 0) return null;
+
+  useEffect(() => {
+    setCurrentIndex(0);
+  }, [images]);
+
+  if (!images.length) return null;
+
+  const currentImage = images[currentIndex];
 
   return (
     <div className="slideshow">
       <div className="slideshow-frame">
-        <img src={images[currentIndex].url} alt={images[currentIndex].caption} className="slide-image" />
-        <div className="slide-mask" />
-        <div className="slide-caption">
-          {images[currentIndex].caption}
-        </div>
+        <img
+          src={currentImage.url}
+          alt={currentImage.caption}
+          className="slide-image"
+        />
+        <div className="slide-overlay" />
+        <div className="slide-caption">{currentImage.caption}</div>
       </div>
+
       {images.length > 1 && (
         <>
-          <button onClick={() => setCurrentIndex((currentIndex - 1 + images.length) % images.length)} className="slide-nav slide-nav-prev"><ChevronLeft/></button>
-          <button onClick={() => setCurrentIndex((currentIndex + 1) % images.length)} className="slide-nav slide-nav-next"><ChevronRight /></button>
+          <button
+            type="button"
+            className="slide-nav slide-nav-prev"
+            onClick={() =>
+              setCurrentIndex((prev) => (prev - 1 + images.length) % images.length)
+            }
+            aria-label="Ảnh trước"
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <button
+            type="button"
+            className="slide-nav slide-nav-next"
+            onClick={() => setCurrentIndex((prev) => (prev + 1) % images.length)}
+            aria-label="Ảnh sau"
+          >
+            <ChevronRight size={20} />
+          </button>
         </>
       )}
     </div>
   );
-};
+}
+
+function SectionBlock({ section }: { section: SectionData }) {
+  const media = (
+    <div className="section-media">
+      <SectionSlideshow images={section.images} />
+      {section.stats && (
+        <div className="stat-grid">
+          {section.stats.map((stat) => (
+            <div key={stat.label} className="stat-card">
+              <p className="stat-label">{stat.label}</p>
+              <p className="stat-value">{stat.value}</p>
+              <p className="stat-detail">{stat.detail}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
+  const body = (
+    <div className="section-copy">
+      <p className="section-summary">{section.summary}</p>
+
+      <ul className="bullet-list">
+        {section.bullets.map((bullet) => (
+          <li key={bullet}>
+            <span className="bullet-dot" />
+            <span>{bullet}</span>
+          </li>
+        ))}
+      </ul>
+
+      {section.callout && (
+        <div className="callout-box">
+          <span className="callout-icon">
+            <Info size={18} />
+          </span>
+          <p>{section.callout}</p>
+        </div>
+      )}
+
+      {section.tags && section.tags.length > 0 && (
+        <div className="tag-row">
+          {section.tags.map((tag) => (
+            <span key={tag} className="tag-pill">
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <section id={section.id} className={`section-card tone-${section.tone}`}>
+      <div className="section-head">
+        <div className="section-head-left">
+          <span className="section-icon-badge">{section.icon}</span>
+          <div>
+            <p className="section-eyebrow">{section.eyebrow}</p>
+            <h2 className="section-title">{section.title}</h2>
+          </div>
+        </div>
+      </div>
+
+      <div className={`section-grid ${section.layout}`}>
+        {(section.layout === 'media-left' || section.layout === 'media-top') && media}
+        {body}
+        {(section.layout === 'media-right' || section.layout === 'media-bottom') && media}
+      </div>
+    </section>
+  );
+}
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
-  const [activeSection, setActiveSection] = useState('mo-dau');
+  const [activeSection, setActiveSection] = useState(SECTIONS[0].id);
 
-  // Xử lý Scroll
+  const sidebarItems = useMemo(
+    () => SECTIONS.map((section) => ({
+      id: section.id,
+      label: section.navLabel,
+      icon: section.icon,
+    })),
+    []
+  );
+
+  useEffect(() => {
+    if (window.innerWidth < 1024) {
+      setIsSidebarOpen(false);
+    }
+  }, []);
+
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 150;
-      for (const section of SECTIONS_DATA) {
-        const el = document.getElementById(section.id);
-        if (el && scrollPosition >= el.offsetTop && scrollPosition < el.offsetTop + el.offsetHeight) {
+      const position = window.scrollY + 140;
+
+      for (const section of SECTIONS) {
+        const element = document.getElementById(section.id);
+        if (
+          element &&
+          position >= element.offsetTop &&
+          position < element.offsetTop + element.offsetHeight
+        ) {
           setActiveSection(section.id);
           break;
         }
       }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      window.scrollTo({ top: el.offsetTop - 80, behavior: 'smooth' });
-      setActiveSection(id);
-      if (window.innerWidth < 1024) setIsSidebarOpen(false); // Đóng sidebar trên mobile sau khi click
-    }
-  };
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (!element) return;
 
-  const getSectionStyle = (type: string) => {
-    switch (type) {
-      case 'spiritual':
-        return 'section-card section-spiritual';
-      case 'legal':
-        return 'section-card section-legal';
-      case 'alert':
-        return 'section-card section-alert';
-      case 'action':
-        return 'section-card section-action';
-      case 'conclusion':
-        return 'section-card section-conclusion';
-      default:
-        return 'section-card section-neutral';
+    window.scrollTo({
+      top: element.offsetTop - 84,
+      behavior: 'smooth',
+    });
+
+    setActiveSection(id);
+
+    if (window.innerWidth < 1024) {
+      setIsSidebarOpen(false);
     }
   };
 
   return (
-    <div className={`app ${darkMode ? 'theme-dark' : 'theme-light'}`}>
-      
-      
-      <nav className="app-header">
+    <div className={`app-shell ${darkMode ? 'theme-dark' : 'theme-light'}`}>
+      <header className="app-header">
         <div className="app-header-left">
           <button
+            type="button"
+            className="icon-button"
             onClick={() => setIsSidebarOpen((prev) => !prev)}
-            className="sidebar-toggle"
+            aria-label="Mở hoặc đóng mục lục"
           >
-            <Menu className="icon icon-menu" />
+            <Menu size={20} />
           </button>
+
           <div className="brand">
-            <Sparkles className="icon icon-accent" />
-            <span className="brand-name">Tôn Giáo Việt Nam</span>
+            <div className="brand-mark">
+              <Sparkles size={18} />
+            </div>
+            <div>
+              <p className="brand-kicker">Kịch bản thuyết trình</p>
+              <h1 className="brand-title">Tôn giáo ở Việt Nam</h1>
+            </div>
           </div>
         </div>
 
-        <div className="app-header-right">
-          <button onClick={() => setDarkMode(!darkMode)} className="theme-toggle">
-            {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
-        </div>
-      </nav>
+        <button
+          type="button"
+          className="icon-button"
+          onClick={() => setDarkMode((prev) => !prev)}
+          aria-label="Chuyển chế độ sáng tối"
+        >
+          {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+        </button>
+      </header>
 
-      
-      <aside className={`app-sidebar ${isSidebarOpen ? 'open' : 'closed'}`}>
+      <aside className={`sidebar ${isSidebarOpen ? 'open' : 'closed'}`}>
         <div className="sidebar-inner">
-          <div className="sidebar-title">Mục lục thuyết trình</div>
-          {SECTIONS_DATA.map((sec) => (
+          <p className="sidebar-title">Mục lục thuyết trình</p>
+
+          {sidebarItems.map((item) => (
             <button
-              key={sec.id}
-              onClick={() => scrollTo(sec.id)}
-              className={`app-nav-item ${activeSection === sec.id ? 'active' : ''}`}
+              key={item.id}
+              type="button"
+              className={`sidebar-item ${activeSection === item.id ? 'active' : ''}`}
+              onClick={() => scrollToSection(item.id)}
             >
-              <span className="nav-icon">{sec.icon}</span>
-              <span className="nav-label">{sec.navLabel}</span>
+              <span className="sidebar-icon">{item.icon}</span>
+              <span className="sidebar-label">{item.label}</span>
             </button>
           ))}
         </div>
       </aside>
 
-      
-      
-      <main className={`app-main ${isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
-        <div className="page-container">
-          
-          <div className="hero">
-            <h1 className="hero-title">
-              ĐOÀN KẾT TÔN GIÁO
-            </h1>
-            <div className="hero-divider" />
-          </div>
+      <main className={`main-content ${isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
+        <div className="page-shell">
+          <section className="hero-card">
+            <div className="hero-badge">
+              <Landmark size={16} />
+              <span>Chủ đề: Đoàn kết tôn giáo và trách nhiệm thế hệ trẻ</span>
+            </div>
 
-          
-          <div className="sections">
-            
-            <section id="mo-dau" className={`app-section ${getSectionStyle('spiritual')}`}>
-              <h2 className="section-title">
-                <Sparkles size={20} className="section-icon" /> MỞ ĐẦU
-              </h2>
-              <div className="section-copy">
-                <p className="section-paragraph">Tôn giáo ở Việt Nam không chỉ là vấn đề tâm linh mà còn là biểu hiện văn hóa, lịch sử và đời sống xã hội. Từ Phật giáo, Công giáo, Tin Lành đến Cao Đài, Hòa Hảo, Hồi giáo và các tín ngưỡng dân gian, Việt Nam là một đất nước đa tôn giáo, đa tín ngưỡng.</p>
-                <p className="section-highlight">Do đó, đoàn kết tôn giáo là một phần quan trọng của khối đại đoàn kết dân tộc.</p>
-              </div>
-              <SectionSlideshow images={SECTIONS_DATA[0].images} />
-            </section>
+            <h2 className="hero-title">ĐOÀN KẾT TÔN GIÁO</h2>
+          </section>
 
-            
-            <section id="phan-1" className={`app-section ${getSectionStyle('spiritual')}`}>
-              <h2 className="section-title">
-                <BookOpen size={20} className="section-icon" /> I. TÔN GIÁO LÀ GÌ?
-              </h2>
-              <ul className="section-list">
-                <li>• <strong>Khái niệm:</strong> Hệ thống niềm tin, giáo lý, nghi lễ và tổ chức của con người đối với một siêu nhiên.</li>
-                <li>• <strong>Tại Việt Nam:</strong> Là một hình thái ý thức xã hội, chỗ dựa tinh thần và nơi nuôi dưỡng truyền thống nhân ái.</li>
-              </ul>
-              <div className="feature-grid">
-                <div className="feature-pill">☸️ Phật giáo: Từ bi & Trí tuệ</div>
-                <div className="feature-pill">✝️ Công giáo: Bác ái & Trách nhiệm</div>
-                <div className="feature-pill">☪️ Hồi giáo: Đức tin & Kỷ luật</div>
-              </div>
-              <SectionSlideshow images={SECTIONS_DATA[1].images} />
-            </section>
-
-            {/* PHẦN II */}
-            <section id="phan-2" className={`app-section ${getSectionStyle('neutral')}`}>
-              <h2 className="section-title">
-                <Compass size={20} className="section-icon" /> II. CÔNG NHẬN HIỆN NAY
-              </h2>
-              <p className="section-text">Nhà nước công nhận <span className="bold-accent">16</span> tôn giáo chính thức.</p>
-              <div className="pill-list">
-                {['Phật giáo', 'Công giáo', 'Tin Lành', 'Cao Đài', 'Hòa Hảo', 'Hồi giáo', 'Bửu Sơn Kỳ Hương'].map(t => (
-                  <span key={t} className="pill-tag">{t}</span>
-                ))}
-              </div>
-              <SectionSlideshow images={SECTIONS_DATA[2].images} />
-            </section>
-
-            {/* PHẦN III & IV (Gộp cho gọn) */}
-            <section id="phan-3" className={`app-section ${getSectionStyle('legal')}`}>
-              <h2 className="section-title">
-                <ShieldCheck size={20} className="section-icon" /> III & IV. QUAN ĐIỂM VÀ PHÁP LUẬT
-              </h2>
-              <div className="info-box">
-                 <h4 className="info-box-title">Điều 24 Hiến pháp 2013:</h4>
-                 <p className="info-box-text">"Công dân có quyền tự do tín ngưỡng, tôn giáo. Các tôn giáo bình đẳng trước pháp luật."</p>
-              </div>
-              <p className="section-text">Đảng xác định tôn giáo là nhu cầu tinh thần, không bài trừ, tôn trọng sự khác biệt nhưng phải tuân thủ pháp luật.</p>
-              <SectionSlideshow images={SECTIONS_DATA[3].images} />
-            </section>
-
-            {/* PHẦN VI - THÁCH THỨC */}
-            <section id="phan-6" className={`app-section ${getSectionStyle('alert')}`}>
-              <h2 className="section-title section-title-strong">
-                <AlertTriangle size={20} className="section-icon" /> VI. THÁCH THỨC & THỰC TIỄN
-              </h2>
-              <div className="alert-grid">
-                <div className="alert-card">
-                  <span className="alert-mark">!</span>
-                  <p>Lợi dụng tôn giáo để trục lợi, mê tín dị đoan (thỉnh vong, bán bùa...).</p>
-                </div>
-                <div className="alert-card">
-                  <span className="alert-mark">!</span>
-                  <p>Kích động chia rẽ, chống phá chính sách đại đoàn kết.</p>
-                </div>
-              </div>
-              <SectionSlideshow images={SECTIONS_DATA[6].images} />
-            </section>
-
-            {/* PHẦN VII - VÍ DỤ (Thích Minh Tuệ...) */}
-            <section id="phan-7" className={`app-section ${getSectionStyle('neutral')}`}>
-               <h2 className="section-title">
-                <Users size={20} className="section-icon" /> VII. CÁC VÍ DỤ ĐIỂN HÌNH
-              </h2>
-              <div className="example-grid">
-                <div>
-                  <h4 className="example-title">Đại dịch COVID-19:</h4>
-                  <p className="example-text">Các tôn giáo mở bếp ăn, tặng thuốc men, vận chuyển oxy...</p>
-                </div>
-                <div className="highlight-box">
-                  <h4 className="highlight-title">Hiện tượng Thích Minh Tuệ (2024):</h4>
-                  <p className="example-text">Bài học về hiệu ứng đám đông, trào lưu mạng xã hội cần sự bình tĩnh và tôn trọng luật pháp.</p>
-                </div>
-              </div>
-              <SectionSlideshow images={SECTIONS_DATA[7].images} />
-            </section>
-
-            {/* PHẦN IX - TRÁCH NHIỆM TRẺ */}
-            <section id="phan-9" className={`app-section ${getSectionStyle('action')}`}>
-              <h2 className="section-title">
-                <Heart size={20} className="section-icon" /> IX. TRÁCH NHIỆM THẾ HỆ TRẺ
-              </h2>
-              <p className="section-text">Chúng ta đóng góp bằng cách nào?</p>
-              <div className="action-grid">
-                <div className="action-card">✅ Tôn trọng sự khác biệt tín ngưỡng.</div>
-                <div className="action-card">✅ Không chia sẻ tin giả thù hằn.</div>
-                <div className="action-card">✅ Tìm hiểu văn hóa lễ hội tôn giáo.</div>
-                <div className="action-card">✅ Tham gia thiện nguyện cộng đồng.</div>
-              </div>
-              <SectionSlideshow images={SECTIONS_DATA[9].images} />
-            </section>
-
-            {/* KẾT LUẬN */}
-            <section id="phan-10" className={`app-section section-conclusion`}>
-              <h2 className="section-title section-title-conclusion">X. KẾT LUẬN</h2>
-              <p className="conclusion-text">
-                Tôn giáo là nguồn lực văn hóa quý báu. Đoàn kết tôn giáo là nền tảng cốt lõi để xây dựng một Việt Nam hòa bình, ổn định và giàu mạnh.
-              </p>
-            </section>
+          <div className="content-stack">
+            {SECTIONS.map((section) => (
+              <SectionBlock key={section.id} section={section} />
+            ))}
           </div>
         </div>
       </main>
 
-      <footer className={`py-8 text-center text-xs opacity-50 border-t ${darkMode ? 'border-white/10' : 'border-orange-200'}`}>
-        © 2026 Nhóm Thuyết Trình. Nội dung cập nhật thực tiễn Việt Nam.
+      <footer className="app-footer">
+        © 2026 Nhóm thuyết trình. Nội dung được dựng lại từ kịch bản gốc theo bố cục web dễ đọc hơn.
       </footer>
     </div>
   );
