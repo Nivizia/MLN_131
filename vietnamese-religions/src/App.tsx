@@ -95,7 +95,7 @@ const SECTIONS: SectionData[] = [
   {
     id: 'phan-1',
     navLabel: 'I. Tôn giáo là gì',
-    title: 'I. TÔN GIÁO LÀ GÌ?',
+    title: 'TÔN GIÁO LÀ GÌ?',
     eyebrow: 'Khái niệm và vai trò',
     icon: <BookOpen size={20} />,
     tone: 'first',
@@ -120,7 +120,7 @@ const SECTIONS: SectionData[] = [
   {
     id: 'phan-2',
     navLabel: 'II. Bối cảnh thế giới',
-    title: 'II. TÔN GIÁO TRONG BỐI CẢNH THẾ GIỚI HIỆN NAY',
+    title: 'TÔN GIÁO TRONG BỐI CẢNH THẾ GIỚI HIỆN NAY',
     eyebrow: 'Xu hướng toàn cầu',
     icon: <Globe size={20} />,
     tone: 'second',
@@ -154,7 +154,7 @@ const SECTIONS: SectionData[] = [
   {
     id: 'phan-3',
     navLabel: 'III. Tôn giáo ở Việt Nam',
-    title: 'III. TÔN GIÁO Ở VIỆT NAM VÀ CÔNG NHẬN HIỆN NAY',
+    title: 'TÔN GIÁO Ở VIỆT NAM VÀ CÔNG NHẬN HIỆN NAY',
     eyebrow: 'Thực trạng trong nước',
     icon: <Compass size={20} />,
     tone: 'second',
@@ -179,7 +179,7 @@ const SECTIONS: SectionData[] = [
   {
     id: 'phan-4',
     navLabel: 'IV. Quan điểm Đảng',
-    title: 'IV. QUAN ĐIỂM CỦA ĐẢNG VÀ NHÀ NƯỚC VỀ TÔN GIÁO',
+    title: 'QUAN ĐIỂM CỦA ĐẢNG VÀ NHÀ NƯỚC VỀ TÔN GIÁO',
     eyebrow: 'Định hướng chính sách',
     icon: <ShieldCheck size={20} />,
     tone: 'third',
@@ -204,7 +204,7 @@ const SECTIONS: SectionData[] = [
   {
     id: 'phan-5',
     navLabel: 'V. Hiến pháp & pháp luật',
-    title: 'V. HIẾN PHÁP VÀ PHÁP LUẬT NÓI GÌ VỀ TÔN GIÁO?',
+    title: 'HIẾN PHÁP VÀ PHÁP LUẬT NÓI GÌ VỀ TÔN GIÁO?',
     eyebrow: 'Cơ sở pháp lý',
     icon: <Scale size={20} />,
     tone: 'third',
@@ -237,7 +237,7 @@ const SECTIONS: SectionData[] = [
   {
     id: 'phan-6',
     navLabel: 'VI. Chính sách hiện nay',
-    title: 'VI. TÔN GIÁO VÀ CHÍNH SÁCH HIỆN NAY',
+    title: 'TÔN GIÁO VÀ CHÍNH SÁCH HIỆN NAY',
     eyebrow: 'Ba trọng tâm',
     icon: <Info size={20} />,
     tone: 'forth',
@@ -262,7 +262,7 @@ const SECTIONS: SectionData[] = [
   {
     id: 'phan-7',
     navLabel: 'VII. Thách thức',
-    title: 'VII. THỰC TIỄN: LỢI DỤNG TÔN GIÁO VÀ THÁCH THỨC XÃ HỘI',
+    title: 'THỰC TIỄN: LỢI DỤNG TÔN GIÁO VÀ THÁCH THỨC XÃ HỘI',
     eyebrow: 'Nhận diện vấn đề',
     icon: <AlertTriangle size={20} />,
     tone: 'forth',
@@ -288,7 +288,7 @@ const SECTIONS: SectionData[] = [
   {
     id: 'phan-8',
     navLabel: 'VIII. Ví dụ thực tiễn',
-    title: 'VIII. VÍ DỤ THỰC TIỄN CẦN NHẮC TỚI',
+    title: 'VÍ DỤ THỰC TIỄN CẦN NHẮC TỚI',
     eyebrow: 'Từ thực tế đến bài học',
     icon: <Users size={20} />,
     tone: 'fifth',
@@ -322,7 +322,7 @@ const SECTIONS: SectionData[] = [
   {
     id: 'phan-9',
     navLabel: 'IX. Giải pháp',
-    title: 'IX. GIẢI PHÁP ĐỂ TĂNG CƯỜNG ĐOÀN KẾT TÔN GIÁO',
+    title: 'IẢI PHÁP ĐỂ TĂNG CƯỜNG ĐOÀN KẾT TÔN GIÁO',
     eyebrow: 'Hướng đi cần làm',
     icon: <Heart size={20} />,
     tone: 'sixth',
@@ -349,7 +349,7 @@ const SECTIONS: SectionData[] = [
   {
     id: 'phan-10',
     navLabel: 'X. Trách nhiệm trẻ',
-    title: 'X. TRÁCH NHIỆM CỦA CÁ NHÂN VÀ THẾ HỆ TRẺ',
+    title: 'TRÁCH NHIỆM CỦA CÁ NHÂN VÀ THẾ HỆ TRẺ',
     eyebrow: 'Hành động cụ thể',
     icon: <Users size={20} />,
     tone: 'sixth',
@@ -384,7 +384,7 @@ const SECTIONS: SectionData[] = [
   {
     id: 'phan-11',
     navLabel: 'XI. Kết luận',
-    title: 'XI. KẾT LUẬN',
+    title: 'KẾT LUẬN',
     eyebrow: 'Thông điệp cuối cùng',
     icon: <CheckCircle size={20} />,
     tone: 'sixth',
