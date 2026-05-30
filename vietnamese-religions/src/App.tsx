@@ -46,7 +46,7 @@ interface SectionData {
   navLabel: string;
   title: string;
   eyebrow: string;
-  icon: React.ReactNode;
+  icon: string;
   tone: Tone;
   layout: Layout;
   summary: string;
@@ -57,13 +57,16 @@ interface SectionData {
   images: SlideImage[];
 }
 
+const IconSize = 45;
+const IconSizeNav = 20;
+
 const SECTIONS: SectionData[] = [
   {
     id: 'mo-dau',
     navLabel: 'Mở đầu',
     title: 'MỞ ĐẦU',
     eyebrow: 'Bối cảnh chung',
-    icon: <Sparkles size={20} />,
+    icon: "sparkles",
     tone: 'first',
     layout: 'media-right',
     summary:
@@ -97,7 +100,7 @@ const SECTIONS: SectionData[] = [
     navLabel: 'I. Tôn giáo là gì',
     title: 'TÔN GIÁO LÀ GÌ?',
     eyebrow: 'Khái niệm và vai trò',
-    icon: <BookOpen size={20} />,
+    icon: "bookopen",
     tone: 'first',
     layout: 'media-left',
     summary:
@@ -122,7 +125,7 @@ const SECTIONS: SectionData[] = [
     navLabel: 'II. Bối cảnh thế giới',
     title: 'TÔN GIÁO TRONG BỐI CẢNH THẾ GIỚI HIỆN NAY',
     eyebrow: 'Xu hướng toàn cầu',
-    icon: <Globe size={20} />,
+    icon: "globe",
     tone: 'second',
     layout: 'media-top',
     summary:
@@ -156,7 +159,7 @@ const SECTIONS: SectionData[] = [
     navLabel: 'III. Tôn giáo ở Việt Nam',
     title: 'TÔN GIÁO Ở VIỆT NAM VÀ CÔNG NHẬN HIỆN NAY',
     eyebrow: 'Thực trạng trong nước',
-    icon: <Compass size={20} />,
+    icon: "compass",
     tone: 'second',
     layout: 'media-right',
     summary:
@@ -181,7 +184,7 @@ const SECTIONS: SectionData[] = [
     navLabel: 'IV. Quan điểm Đảng',
     title: 'QUAN ĐIỂM CỦA ĐẢNG VÀ NHÀ NƯỚC VỀ TÔN GIÁO',
     eyebrow: 'Định hướng chính sách',
-    icon: <ShieldCheck size={20} />,
+    icon: "shieldcheck",
     tone: 'third',
     layout: 'media-left',
     summary:
@@ -206,7 +209,7 @@ const SECTIONS: SectionData[] = [
     navLabel: 'V. Hiến pháp & pháp luật',
     title: 'HIẾN PHÁP VÀ PHÁP LUẬT NÓI GÌ VỀ TÔN GIÁO?',
     eyebrow: 'Cơ sở pháp lý',
-    icon: <Scale size={20} />,
+    icon: "scale",
     tone: 'third',
     layout: 'media-top',
     summary:
@@ -239,7 +242,7 @@ const SECTIONS: SectionData[] = [
     navLabel: 'VI. Chính sách hiện nay',
     title: 'TÔN GIÁO VÀ CHÍNH SÁCH HIỆN NAY',
     eyebrow: 'Ba trọng tâm',
-    icon: <Info size={20} />,
+    icon: "info",
     tone: 'forth',
     layout: 'media-right',
     summary:
@@ -264,7 +267,7 @@ const SECTIONS: SectionData[] = [
     navLabel: 'VII. Thách thức',
     title: 'THỰC TIỄN: LỢI DỤNG TÔN GIÁO VÀ THÁCH THỨC XÃ HỘI',
     eyebrow: 'Nhận diện vấn đề',
-    icon: <AlertTriangle size={20} />,
+    icon: "alerttriangle",
     tone: 'forth',
     layout: 'media-left',
     summary:
@@ -290,7 +293,7 @@ const SECTIONS: SectionData[] = [
     navLabel: 'VIII. Ví dụ thực tiễn',
     title: 'VÍ DỤ THỰC TIỄN CẦN NHẮC TỚI',
     eyebrow: 'Từ thực tế đến bài học',
-    icon: <Users size={20} />,
+    icon: "users",
     tone: 'fifth',
     layout: 'media-top',
     summary:
@@ -322,9 +325,9 @@ const SECTIONS: SectionData[] = [
   {
     id: 'phan-9',
     navLabel: 'IX. Giải pháp',
-    title: 'IẢI PHÁP ĐỂ TĂNG CƯỜNG ĐOÀN KẾT TÔN GIÁO',
+    title: 'GIẢI PHÁP ĐỂ TĂNG CƯỜNG ĐOÀN KẾT TÔN GIÁO',
     eyebrow: 'Hướng đi cần làm',
-    icon: <Heart size={20} />,
+    icon: "heart",
     tone: 'sixth',
     layout: 'media-right',
     summary:
@@ -351,7 +354,7 @@ const SECTIONS: SectionData[] = [
     navLabel: 'X. Trách nhiệm trẻ',
     title: 'TRÁCH NHIỆM CỦA CÁ NHÂN VÀ THẾ HỆ TRẺ',
     eyebrow: 'Hành động cụ thể',
-    icon: <Users size={20} />,
+    icon: "users",
     tone: 'sixth',
     layout: 'media-left',
     summary:
@@ -386,7 +389,7 @@ const SECTIONS: SectionData[] = [
     navLabel: 'XI. Kết luận',
     title: 'KẾT LUẬN',
     eyebrow: 'Thông điệp cuối cùng',
-    icon: <CheckCircle size={20} />,
+    icon: "checkcircle",
     tone: 'sixth',
     layout: 'media-bottom',
     summary:
@@ -513,7 +516,7 @@ function SectionBlock({ section }: { section: SectionData }) {
     <section id={section.id} className={`section-card tone-${section.tone}`}>
       <div className="section-head">
         <div className="section-head-left">
-          <span className="section-icon-badge">{section.icon}</span>
+          <span className="section-icon-badge"><SetIcon icon={section.icon} size={IconSize}/></span>
           <div>
             <p className="section-eyebrow">{section.eyebrow}</p>
             <h2 className="section-title">{section.title}</h2>
@@ -528,6 +531,28 @@ function SectionBlock({ section }: { section: SectionData }) {
       </div>
     </section>
   );
+}
+
+function SetIcon ({ icon, size }: { icon: string, size: number }) {
+  const name = (icon || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+  const ICON_MAP: Record<string, any> = {
+    alerttriangle: AlertTriangle,
+    bookopen: BookOpen,
+    checkcircle: CheckCircle,
+    compass: Compass,
+    globe: Globe,
+    heart: Heart,
+    info: Info,
+    scale: Scale,
+    shieldcheck: ShieldCheck,
+    sparkles: Sparkles,
+    users: Users,
+  };
+
+  const IconComponent = ICON_MAP[name];
+
+  return IconComponent ? <IconComponent size={size} /> : null;
 }
 
 export default function App() {
@@ -638,7 +663,7 @@ export default function App() {
               className={`sidebar-item ${activeSection === item.id ? 'active' : ''}`}
               onClick={() => scrollToSection(item.id)}
             >
-              <span className="sidebar-icon">{item.icon}</span>
+              <span className="sidebar-icon"><SetIcon icon={item.icon} size={IconSizeNav}/></span>
               <span className="sidebar-label">{item.label}</span>
             </button>
           ))}
