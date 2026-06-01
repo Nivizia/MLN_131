@@ -86,11 +86,11 @@ const SECTIONS: SectionData[] = [
     ],
     images: [
       {
-        url: '../images/z7884996146349_73296f7bab9df0b04e02f11ea56c2094.jpg',
+        url: 'https://i.postimg.cc/x88CSqXt/z7884996146349-73296f7bab9df0b04e02f11ea56c2094.jpg',
         caption: 'Sự đa dạng tôn giáo hòa quyện trong văn hóa Việt Nam',
       },
       {
-        url: '../images/z7884996146329_3475c3990c6a504e684e054c25f2c141.jpg',
+        url: 'https://i.postimg.cc/0jkSK8b8/z7884996146329-3475c3990c6a504e684e054c25f2c141.jpg',
         caption: 'Khối đại đoàn kết dân tộc vững chắc',
       },
     ],
@@ -115,7 +115,7 @@ const SECTIONS: SectionData[] = [
     tags: ['Niềm tin', 'Đạo đức', 'Cộng đồng'],
     images: [
       {
-        url: '../images/z7884996146341_c14f0c565cc10703c3d7e7251abd174a.jpg',
+        url: 'https://i.postimg.cc/mDXLVRmR/z7884996146341-c14f0c565cc10703c3d7e7251abd174a.jpg',
         caption: 'Hệ thống niềm tin và chuẩn mực đạo đức',
       },
     ],
