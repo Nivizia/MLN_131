@@ -75,11 +75,11 @@ const SECTIONS: SectionData[] = [
     ],
     images: [
       {
-        url: "../images/Sự đa dạng tôn giáo hòa quyện trong văn hóa Việt Nam.jpg",
+        url: "/images/Sự đa dạng tôn giáo hòa quyện trong văn hóa Việt Nam.jpg",
         caption: "Sự đa dạng tôn giáo hòa quyện trong văn hóa Việt Nam",
       },
       {
-        url: "../images/Khối đại đoàn kết dân tộc vững chắc.jpg",
+        url: "/images/Khối đại đoàn kết dân tộc vững chắc.jpg",
         caption: "Khối đại đoàn kết dân tộc vững chắc",
       },
     ],
@@ -134,11 +134,11 @@ const SECTIONS: SectionData[] = [
     ],
     images: [
       {
-        url: "../images/Tôn trọng sự đa dạng trong đời sống xã hội.jpg",
+        url: "/images/Tôn trọng sự đa dạng trong đời sống xã hội.jpg",
         caption: "Tôn trọng sự đa dạng trong đời sống xã hội",
       },
       {
-        url: "../images/Đối thoại và hòa hợp giữa các cộng đồng.png",
+        url: "/images/Đối thoại và hòa hợp giữa các cộng đồng.png",
         caption: "Đối thoại và hòa hợp giữa các cộng đồng",
       },
     ],
@@ -163,7 +163,7 @@ const SECTIONS: SectionData[] = [
     tags: ["16 tôn giáo", "Đa tín ngưỡng", "Ổn định xã hội"],
     images: [
       {
-        url: "../images/Sự đa dạng tôn giáo trong không gian Việt Nam.jpg",
+        url: "/images/Sự đa dạng tôn giáo trong không gian Việt Nam.jpg",
         caption: "Sự đa dạng tôn giáo trong không gian Việt Nam",
       },
     ],
@@ -188,7 +188,7 @@ const SECTIONS: SectionData[] = [
     tags: ["Tôn trọng khác biệt", "Bình đẳng", "Ngăn lạm dụng"],
     images: [
       {
-        url: "../images/Tôn trọng nhu cầu tinh thần của nhân dân.jpg",
+        url: "/images/Tôn trọng nhu cầu tinh thần của nhân dân.jpg",
         caption: "Tôn trọng nhu cầu tinh thần của nhân dân",
       },
     ],
@@ -221,11 +221,11 @@ const SECTIONS: SectionData[] = [
     ],
     images: [
       {
-        url: "../images/Pháp luật tạo khung bảo vệ quyền tự do tín ngưỡng.jpeg",
+        url: "/images/Pháp luật tạo khung bảo vệ quyền tự do tín ngưỡng.jpeg",
         caption: "Pháp luật tạo khung bảo vệ quyền tự do tín ngưỡng",
       },
       {
-        url: "../images/Quyền và trách nhiệm đi cùng nhau.jpeg",
+        url: "/images/Quyền và trách nhiệm đi cùng nhau.jpeg",
         caption: "Quyền và trách nhiệm đi cùng nhau",
       },
     ],
@@ -250,7 +250,7 @@ const SECTIONS: SectionData[] = [
     tags: ["Chính sách", "Hoàn thiện pháp luật", "Nguồn lực văn hóa"],
     images: [
       {
-        url: "../images/Chính sách hướng đến sự ổn định và phát triển.jpg",
+        url: "/images/Chính sách hướng đến sự ổn định và phát triển.jpg",
         caption: "Chính sách hướng đến sự ổn định và phát triển",
       },
     ],
@@ -276,7 +276,7 @@ const SECTIONS: SectionData[] = [
     tags: ["Mê tín", "Trục lợi", "Xúc phạm mạng"],
     images: [
       {
-        url: "../images/Cảnh giác trước trục lợi và mê tín dị đoan.jpg",
+        url: "/images/Cảnh giác trước trục lợi và mê tín dị đoan.jpg",
         caption: "Cảnh giác trước trục lợi và mê tín dị đoan",
       },
     ],
@@ -353,7 +353,7 @@ const SECTIONS: SectionData[] = [
     tags: ["Đối thoại", "Giáo dục", "Truyền thông", "Giao lưu"],
     images: [
       {
-        url: "../images/Đối thoại để hiểu nhau hơn.jpg",
+        url: "/images/Đối thoại để hiểu nhau hơn.jpg",
         caption: "Đối thoại để hiểu nhau hơn",
       },
     ],
@@ -388,7 +388,7 @@ const SECTIONS: SectionData[] = [
     ],
     images: [
       {
-        url: "../images/ra-quan-mua-he-xanh-anh-le-thanh-4-online-1711127521579398003147.png",
+        url: "/images/ra-quan-mua-he-xanh-anh-le-thanh-4-online-1711127521579398003147.png",
         caption: "Trách nhiệm của thanh niên trong xây dựng hòa hợp tôn giáo",
       },
     ],
@@ -413,7 +413,7 @@ const SECTIONS: SectionData[] = [
     tags: ["Kết luận", "Niềm tin", "Việt Nam hòa bình"],
     images: [
       {
-        url: "../images/Vì một Việt Nam hòa bình, tiến bộ.png",
+        url: "/images/Vì một Việt Nam hòa bình, tiến bộ.png",
         caption: "Vì một Việt Nam hòa bình, tiến bộ",
       },
     ],
