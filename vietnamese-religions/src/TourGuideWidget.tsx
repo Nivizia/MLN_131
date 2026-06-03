@@ -1,26 +1,18 @@
 // TourGuideWidget.tsx
 // Drop this component vào App.tsx — xem hướng dẫn tích hợp trong SETUP_GUIDE.md
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useState, useCallback } from "react";
 import {
   LiveKitRoom,
   useVoiceAssistant,
   BarVisualizer,
   RoomAudioRenderer,
   VoiceAssistantControlBar,
-  DisconnectButton,
 } from "@livekit/components-react";
 import "@livekit/components-styles";
 
-type AgentState =
-  | "disconnected"
-  | "connecting"
-  | "initializing"
-  | "listening"
-  | "thinking"
-  | "speaking";
 import { MediaDeviceFailure } from "livekit-client";
-import { Mic, MicOff, X, MessageSquare, Loader2, Bot } from "lucide-react";
+import { X, MessageSquare, Loader2, Bot } from "lucide-react";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -44,15 +36,13 @@ interface ConnectionDetails {
 
 const DEFAULT_TOKEN_ENDPOINT =
   import.meta.env.VITE_TOKEN_ENDPOINT ?? "http://localhost:7880/api/token";
-const DEFAULT_LIVEKIT_URL =
-  import.meta.env.VITE_LIVEKIT_URL ?? "wss://your-project.livekit.cloud";
 
 // ─── Inner voice UI (rendered inside LiveKitRoom) ─────────────────────────────
 
 function VoiceUI({ onClose }: { onClose: () => void }) {
   const { state, audioTrack } = useVoiceAssistant();
 
-  const stateLabel: Record<AgentState, string> = {
+  const stateLabel: Record<string, string> = {
     disconnected: "Đã ngắt kết nối",
     connecting: "Đang kết nối…",
     initializing: "Đang khởi động AI…",
@@ -61,7 +51,7 @@ function VoiceUI({ onClose }: { onClose: () => void }) {
     speaking: "Đang nói…",
   };
 
-  const stateColor: Record<AgentState, string> = {
+  const stateColor: Record<string, string> = {
     disconnected: "#94a3b8",
     connecting: "#f59e0b",
     initializing: "#f59e0b",
@@ -125,7 +115,6 @@ function VoiceUI({ onClose }: { onClose: () => void }) {
 export default function TourGuideWidget({
   activeSectionId,
   tokenEndpoint = DEFAULT_TOKEN_ENDPOINT,
-  livekitUrl = DEFAULT_LIVEKIT_URL,
 }: TourGuideWidgetProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [connectionDetails, setConnectionDetails] =
@@ -165,9 +154,15 @@ export default function TourGuideWidget({
     setError(null);
   }, []);
 
-  const handleDeviceError = useCallback((e: MediaDeviceFailure) => {
-    setError(`Lỗi micro: ${e}. Hãy cấp quyền microphone.`);
-  }, []);
+  const handleDeviceError = useCallback(
+    (failure?: MediaDeviceFailure, kind?: MediaDeviceKind) => {
+      const failureText = failure ? String(failure) : "Không xác định";
+      setError(
+        `Lỗi micro${kind ? ` (${kind})` : ""}: ${failureText}. Hãy cấp quyền microphone.`,
+      );
+    },
+    [],
+  );
 
   // ── Floating button ────────────────────────────────────────────────────────
   return (
