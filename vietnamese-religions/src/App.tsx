@@ -9,6 +9,8 @@ import {
   Moon,
   Sun,
 } from "lucide-react";
+import TourGuideWidget from "./TourGuideWidget";
+import "./TourGuideWidget.css";
 
 type Tone = "first" | "second" | "third" | "forth" | "fifth" | "sixth";
 
@@ -674,6 +676,13 @@ export default function App() {
         © 2026 Nhóm thuyết trình. Nội dung được dựng lại từ kịch bản gốc theo bố
         cục web dễ đọc hơn.
       </footer>
+
+      {/* AI Tour Guide Widget */}
+      <TourGuideWidget
+        activeSectionId={activeSection}
+        tokenEndpoint={import.meta.env.VITE_TOKEN_ENDPOINT}
+        livekitUrl={import.meta.env.VITE_LIVEKIT_URL}
+      />
     </div>
   );
 }
