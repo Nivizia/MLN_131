@@ -337,7 +337,7 @@ const SECTIONS: SectionData[] = [
     title: "GIẢI PHÁP ĐỂ TĂNG CƯỜNG ĐOÀN KẾT TÔN GIÁO",
     eyebrow: "Hướng đi cần làm",
     icon: "heart",
-    tone: "sixth",
+    tone: "fifth",
     layout: "media-right",
     summary:
       "Muốn củng cố đoàn kết tôn giáo, cần kết hợp đối thoại, giáo dục, truyền thông tích cực, pháp luật nghiêm minh và giao lưu cộng đồng.",
