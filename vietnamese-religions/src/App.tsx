@@ -283,7 +283,7 @@ const SECTIONS: SectionData[] = [
     tags: ['Mê tín', 'Trục lợi', 'Xúc phạm mạng'],
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80',
+        url: 'https://icdn.dantri.com.vn/y0V2Vnsx49nhQPv7HdH/Image/2014/10/boi2809141-e69db.jpg',
         caption: 'Cảnh giác trước trục lợi và mê tín dị đoan',
       },
     ],
@@ -328,7 +328,7 @@ const SECTIONS: SectionData[] = [
     title: 'GIẢI PHÁP ĐỂ TĂNG CƯỜNG ĐOÀN KẾT TÔN GIÁO',
     eyebrow: 'Hướng đi cần làm',
     icon: "heart",
-    tone: 'sixth',
+    tone: 'fifth',
     layout: 'media-right',
     summary:
       'Muốn củng cố đoàn kết tôn giáo, cần kết hợp đối thoại, giáo dục, truyền thông tích cực, pháp luật nghiêm minh và giao lưu cộng đồng.',
