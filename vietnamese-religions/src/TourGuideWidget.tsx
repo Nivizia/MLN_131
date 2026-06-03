@@ -107,8 +107,8 @@ function VoiceUI({ onClose }: { onClose: () => void }) {
         {state === "listening"
           ? "Hãy đặt câu hỏi về chủ đề tôn giáo Việt Nam…"
           : state === "speaking"
-          ? "Tour guide đang trình bày…"
-          : "Nhấn micro để bắt đầu hỏi"}
+            ? "Tour guide đang trình bày…"
+            : "Nhấn micro để bắt đầu hỏi"}
       </p>
 
       {/* Controls */}
@@ -152,7 +152,7 @@ export default function TourGuideWidget({
       setError(
         err instanceof Error
           ? err.message
-          : "Không thể kết nối. Kiểm tra backend."
+          : "Không thể kết nối. Kiểm tra backend.",
       );
     } finally {
       setIsConnecting(false);
