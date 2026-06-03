@@ -86,11 +86,11 @@ const SECTIONS: SectionData[] = [
     ],
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1200&q=80',
+        url: 'https://i.postimg.cc/x88CSqXt/z7884996146349-73296f7bab9df0b04e02f11ea56c2094.jpg',
         caption: 'Sự đa dạng tôn giáo hòa quyện trong văn hóa Việt Nam',
       },
       {
-        url: 'https://images.unsplash.com/photo-1548625361-155de0cbb55a?auto=format&fit=crop&w=1200&q=80',
+        url: 'https://i.postimg.cc/0jkSK8b8/z7884996146329-3475c3990c6a504e684e054c25f2c141.jpg',
         caption: 'Khối đại đoàn kết dân tộc vững chắc',
       },
     ],
@@ -115,7 +115,7 @@ const SECTIONS: SectionData[] = [
     tags: ['Niềm tin', 'Đạo đức', 'Cộng đồng'],
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1609137144813-2dbe48dc0627?auto=format&fit=crop&w=1200&q=80',
+        url: 'https://i.postimg.cc/mDXLVRmR/z7884996146341-c14f0c565cc10703c3d7e7251abd174a.jpg',
         caption: 'Hệ thống niềm tin và chuẩn mực đạo đức',
       },
     ],
@@ -313,12 +313,24 @@ const SECTIONS: SectionData[] = [
     ],
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1461532257341-38e413092c5e?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Đoàn kết trong đại dịch COVID-19',
+        url: 'https://images.vietnamtourism.gov.vn/vn//images/2025/thang_5/0505.dai_le_vesak.png',
+        caption: 'Đại lễ Vesak Liên hợp quốc tổ chức tại TP. Hồ Chí Minh. Ảnh: M.H.',
       },
       {
-        url: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Giao lưu văn hóa và thiện nguyện liên tôn',
+        url: 'https://media-cdn-v2.laodong.vn/Storage/NewsPortal/2021/11/4/970525/CHUA-GIAC-NGO-13.jpg',
+        caption: 'Hình ảnh người lao động đến chùa Giác Ngộ nhận những suất cơm thiện nguyện.',
+      },
+      {
+        url: 'https://cdn.nhandan.vn/images/ba7867a685a8dd52b97960548e569bde53c4b4d831f3aba33cd68aa585bc43224ed6bcc55d08347d76af2aeb9bd72a606e314b6897905e676134167d966c6a5e/2305222662815180360-7174.jpg',
+        caption: 'Những vật phẩm nhỏ sử dụng để giao dịch trên không gian mạng là "công cụ" để các đối tượng tiếp cận nạn nhân và thực hiện hành vi lừa đảo.',
+      },
+      {
+        url: 'https://file-dangcongsan.nhandan.vn/data/0/images/2023/07/10/upload_4702/edit-img4815-1688287347204487306990.png?dpi=150&quality=100&w=800',
+        caption: 'Hành vi hóa trang thành Đức Phật livestream bán hàng trên TikTok.',
+      },
+      {
+        url: 'https://cdn.img.kevesko.vn/img/07e8/05/11/29843664_0:0:1077:773_1440x900_80_0_1_fac12e3d2765ddef19bdba23f8633c00.jpg.webp?source-sid=not_sputnik_photo',
+        caption: 'Hình ảnh Thích Minh Tuệ.',
       },
     ],
   },
@@ -375,12 +387,12 @@ const SECTIONS: SectionData[] = [
     ],
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Hành động nhỏ, ý nghĩa lớn',
+        url: '../images/z7884996146329_3475c3990c6a504e684e054c25f2c141.jpg',
+        caption: 'Sự đa dạng tôn giáo hòa quyện trong văn hóa Việt Nam',
       },
       {
-        url: 'https://images.unsplash.com/photo-1471286174890-9c112ffca5ee?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Thế hệ trẻ chung tay vì cộng đồng',
+        url: '../images/z7884996146341_c14f0c565cc10703c3d7e7251abd174a.jpg',
+        caption: 'Khối đại đoàn kết dân tộc vững chắc',
       },
     ],
   },
