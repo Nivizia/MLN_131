@@ -56,8 +56,8 @@ function VoiceUI({ onClose }: { onClose: () => void }) {
     connecting: "#f59e0b",
     initializing: "#f59e0b",
     listening: "#22c55e",
-    thinking: "#3b82f6",
-    speaking: "#a855f7",
+    thinking: "#f59e0b",
+    speaking: "#e06666",
   };
 
   return (
